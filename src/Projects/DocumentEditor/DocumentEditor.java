@@ -2,17 +2,17 @@ package Projects.DocumentEditor;
 
 public class DocumentEditor {
 
-    abstract class DocumentUpdator {
+    interface DocumentElement {
 
-        abstract void add();
+        void render();
 
     }
 
-    public class AddText extends DocumentUpdator {
+    public static class TextElement implements DocumentElement {
 
         @Override
         
-        public void add() {
+        public void render() {
 
             System.out.println("Adding text to the document");
 
@@ -20,11 +20,11 @@ public class DocumentEditor {
 
     }
 
-    public class AddImage extends DocumentUpdator {
+    public static class ImageElement implements DocumentElement {
 
         @Override
 
-        public void add() {
+        public void render() {
 
             System.out.println("Adding Image to the document");
 
@@ -32,34 +32,21 @@ public class DocumentEditor {
 
     }
 
-    public class Editor {
+    public static class Editor {
 
-        DocumentUpdator documentUpdator;
+        void add(DocumentElement documentElement) {
 
-        public Editor(DocumentUpdator documentUpdator){
-
-            this.documentUpdator = documentUpdator;
-
-        }
-
-        void save() {
-
-            documentUpdator.add();
-
+            documentElement.render();
+            
         }
     }
 
 
     public static void main() {
 
-        DocumentEditor documentEditor = new DocumentEditor();
-        DocumentEditor.DocumentUpdator addText= documentEditor.new AddText();
-        DocumentEditor.DocumentUpdator addImage= documentEditor.new AddImage();
-
-        DocumentEditor.Editor textEditor = documentEditor.new Editor(addText);
-        textEditor.save();
-        DocumentEditor.Editor imageEditor = documentEditor.new Editor(addImage);
-        imageEditor.save();
+        Editor editor = new Editor();
+        editor.add(new TextElement());
+        editor.add(new ImageElement());
         
     }
 
